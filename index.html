@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El setembre de l'Algarve</title>
+<meta name="claude:search" content="Reportatge visual amb dades sobre els preus i l'ocupació de dos hotels de Portugal, un a Lisboa i un a l'Algarve, entre 2015 i 2017. El lector fa scroll per quatre gràfics interactius i una secció final amb filtres per explorar el patró. Estil de calendari de tarifes, fons gris blavós i tipografia IBM Plex. Data storytelling, scrollytelling, revenue management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#141b24);--ink:light-dark(#17212e,#e6ebf1);--mute:light-dark(#4e5a68,#a3b0bf);--line:light-dark(#d3dae2,#2b3542);--lis:light-dark(#2251c7,#5a80ee);--alg:light-dark(#c4502f,#e0704f);--nits:light-dark(#3b4250,#c4cad4);--sans:"IBM Plex Sans",system-ui,sans-serif;--cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0 0 .45em}h2{font-size:clamp(30px,3.8vw,46px);text-wrap:balance}h3{font-size:20px;font-weight:700;letter-spacing:0}
+p{margin:0 0 1em;max-width:64ch}.band{padding-block:clamp(36px,6vw,84px);padding-inline:max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.how{font:15px/1.5 var(--sans);color:var(--mute);max-width:64ch}
+
+svg{font-family:var(--cond);font-variant-numeric:tabular-nums}.chart{width:100%;height:360px;display:block;margin-top:8px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:3px;gap:2px;margin:4px 0 6px;flex-wrap:wrap}.seg button{font:700 15px var(--sans);min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lis);outline-offset:2px}
+details{font:14px var(--sans);color:var(--mute);margin-top:8px}summary{cursor:pointer}table{border-collapse:collapse;font:14px var(--sans);margin-top:8px}td,th{padding:4px 12px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:14px/1.45 var(--sans);padding:8px 11px;border-radius:4px;opacity:0;transition:opacity .1s;z-index:9}
+a{color:inherit;text-decoration-color:var(--lis);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover.band{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-block:clamp(56px,10vh,120px) 20px}.cover .wrap{width:100%;margin:auto}
+.cue{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;margin-top:20px;font:600 15px/1.2 var(--cond);color:var(--ink);text-decoration:none}.cue:focus-visible{outline:3px solid var(--lis);outline-offset:4px}.cue i{width:11px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);animation:cue 1.8s ease-in-out 1s 3}
+@keyframes cue{50%{translate:0 7px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.cover h1{font-size:clamp(40px,4.8vw,62px);line-height:1.04;max-width:none;margin:0 0 clamp(36px,6vh,72px);text-wrap:balance}
+.when{font-weight:500;font-size:16px;margin:0 0 14px}.dek{font-size:clamp(18px,1.7vw,20px);line-height:1.5;color:var(--mute);max-width:64ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;margin-top:clamp(52px,9vh,104px)}
+.fig h3{font-family:var(--cond);font-weight:600;font-size:18px;line-height:1.3;margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.6em;align-items:center;gap:12px}.row:first-of-type{margin-top:12px}.row+.row{margin-top:8px}.row+.row .m{box-shadow:0 -8px 0 var(--ink)}.row .m{align-self:stretch;display:flex;align-items:center;padding-left:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}.bar{height:30px;background:var(--nits)}.bar.p{background:var(--alg)}.row b{font:700 28px/1 var(--cond);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cap{font-size:13px;line-height:1.5;color:var(--mute);margin:18px 0 0}
+@media(max-width:820px){.cover.band{padding-block:36px 10px}.cue{margin-top:8px}.cover h1{font-size:clamp(36px,9.8vw,54px);margin-bottom:30px}.figs{grid-template-columns:minmax(0,1fr);margin-top:40px}}
+</style>
+<header class="band cover"><div class="wrap">
+ <h1>Si a l'Algarve el setembre s'omple com l'agost, per què val la meitat?</h1>
+ <p class="when">Hotels de Portugal, 2015–2017</p>
+ <p class="dek">Preus i ocupació d'un resort de l'Algarve i d'un hotel de Lisboa. Una anàlisi per a qui decideix les tarifes de la temporada mitjana.</p>
+ <div class="figs">
+  <div class="fig"><h3>Nits d'habitació venudes al mes, Algarve</h3>
+   <div class="row"><span class="m">Agost</span><div class="bar" style="width:100%"></div><b>5.602</b></div>
+   <div class="row"><span class="m">Setembre</span><div class="bar" style="width:97%"></div><b>5.447</b></div></div>
+  <div class="fig"><h3>Preu mitjà per nit, Algarve</h3>
+   <div class="row"><span class="m">Agost</span><div class="bar p" style="width:100%"></div><b>180 €</b></div>
+   <div class="row"><span class="m">Setembre</span><div class="bar p" style="width:49%"></div><b>88 €</b></div></div>
+ </div>
+ <p class="cap">Reserves no cancel·lades. Nits: mitjana anual per mes. Preu: mediana per reserva.</p>
+</div>
+<a class="cue" href="#context" style="font-size:16px">Comença la història<i aria-hidden="true"></i></a>
+</header>
+
+<style>.context{padding-bottom:16px}.hotel:last-child{margin-bottom:0}.hotels{margin-top:22px;max-width:64ch}.hotel{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:14px;font:16px/1.5 var(--sans)}.hotel h3{margin:0;display:flex;align-items:baseline;gap:8px}.hotel h3::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}.hotel p{margin:0;color:var(--mute)}.kv{display:flex;flex-wrap:wrap;gap:2px 20px;flex-basis:100%;padding-left:19px}.kv span{color:var(--mute);margin-right:6px}</style>
+<section class="band context" id="context"><div class="wrap">
+<h2>Dos hotels, dues maneres de viure la temporada</h2>
+<p>117.395 reserves de dos hotels de Portugal: un hotel urbà a Lisboa i un resort de platja a l'Algarve, amb arribades entre juliol de 2015 i agost de 2017.</p>
+<div class="hotels">
+ <div class="hotel" style="--c:var(--lis)"><h3>Lisboa</h3><p>Hotel de ciutat</p><div class="kv"><div><span>Reserves</span><b id="k-lis-n"></b></div><div><span>Cancel·lades</span><b id="k-lis-c"></b></div></div></div>
+ <div class="hotel" style="--c:var(--alg)"><h3>Algarve</h3><p>Resort de platja</p><div class="kv"><div><span>Reserves</span><b id="k-alg-n"></b></div><div><span>Cancel·lades</span><b id="k-alg-c"></b></div></div></div>
+</div>
+</div></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 56px;padding-inline:max(5vw,16px);max-width:calc(1080px + 2 * max(5vw,16px));margin:0 auto}
+.graphic{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start;padding-top:28px;grid-column:2;grid-row:1}
+.gtitle{font:700 18px/1.3 var(--cond);margin:0 0 4px}.gsub{font:14px var(--sans);color:var(--mute);margin:0}
+#story{width:100%;height:min(62vh,520px);display:block}
+.steps{grid-column:1;grid-row:1;padding:24px 0 0}
+.step{min-height:78vh;display:flex;align-items:center}
+.step:first-child{min-height:62vh;align-items:flex-start}
+.step:last-child{min-height:72vh;align-items:flex-start}
+.wrap.band details{margin:0}.concl{padding-top:0}
+.pas{font:600 15px/1 var(--cond);color:var(--mute);font-variant-numeric:tabular-nums;margin:0 0 10px}
+.card{transition:opacity .35s;opacity:.25}
+.step.on .card{opacity:1}
+.card h2{font-size:clamp(27px,2.8vw,36px)}.card p{font-size:18px}
+.card .how{font-size:13px;line-height:1.55}
+@media(max-width:820px){
+ .story{grid-template-columns:minmax(0,1fr);gap:0}
+ .graphic{grid-column:1;height:auto;top:0;padding:8px 0;background:var(--bg);z-index:2;box-shadow:0 10px 16px -12px #0003}
+ #story{height:39vh}
+ .steps{grid-column:1;grid-row:2;padding:8px 0 0}
+ .step,.step:first-child,.step:last-child{min-height:0;align-items:flex-start}
+ .step{padding-bottom:56px}.step:last-child{padding-bottom:0}
+ .step:last-child .card{padding-bottom:0}.step:last-child p:last-child{margin-bottom:0}
+ .card{background:var(--bg);padding:12px 0}
+}
+</style>
+<section class="story" aria-label="Història guiada">
+ <div class="graphic">
+  <p class="pas" id="pas-t"></p>
+  <p class="gtitle" id="gt"></p><p class="gsub" id="gs"></p>
+  <svg id="story" role="img" aria-label="Gràfic que canvia a cada pas de la història"></svg>
+ </div>
+ <div class="steps">
+  <div class="step" data-s="0"><div class="card">
+   <h2>A l'Algarve, l'agost costa gairebé 4 vegades més que el gener</h2>
+   <p>A l'Algarve, el preu mitjà per nit varia molt segons la temporada: passa de 47 € al gener a 180 € a l'agost. A Lisboa la variació és menor, de 79 € a 119 €, i el màxim no s'assoleix a l'estiu, sinó al maig.</p>
+   <p class="how">Cada línia és un hotel; l'eix vertical és el preu mitjà per nit d'una habitació.</p>
+  </div></div>
+  <div class="step" data-s="1"><div class="card">
+   <h2>De maig a setembre, l'Algarve ven gairebé les mateixes nits cada mes</h2>
+   <p>Si el preu de l'agost reflectís molta més demanda, l'agost s'emportaria moltes més nits. No és així: de maig a setembre, cada mes ven entre 5.300 i 5.600 nits.</p>
+   <p class="how">L'àrea són les nits d'habitació venudes cada mes, en mitjana per any. Només es compten les reserves no cancel·lades.</p>
+  </div></div>
+  <div class="step" data-s="2"><div class="card">
+   <h2>El setembre ven el 97 % de les nits de l'agost, a la meitat de preu</h2>
+   <p>Posem la demanda i el preu en la mateixa escala. La demanda fa un altiplà de cinc mesos; el preu, un pic estret al juliol i l'agost.</p>
+   <p class="how">El mes més alt de cada sèrie val 100. Així es comparen dues mesures amb unitats diferents sense fer servir dos eixos.</p>
+  </div></div>
+  <div class="step" data-s="3"><div class="card">
+   <h2>Per persona, l'agost continua costant gairebé el doble</h2>
+   <p>A l'agost, el 20 % de les reserves porten nens; al setembre, el 6 %. Habitacions més plenes podrien inflar el preu. Però si el dividim entre els hostes, l'agost (81 €) costa 1,8 vegades el setembre (46 €). Per tant, la diferència de preu no s'explica per la presència de famílies.</p>
+   <p class="how">La línia fina gris és el preu per habitació del pas anterior; la de color, el preu per persona.</p>
+  </div></div>
+  <div class="step" data-s="4"><div class="card">
+   <h2>A Lisboa, el preu i la demanda fan el pic junts, al maig</h2>
+   <p>L'hotel de ciutat no té aquest desajust: quan ven més nits és quan cobra més, i al llarg de l'any el preu varia molt menys que a l'Algarve.</p>
+  </div></div>
+ </div>
+</section>
+<div class="wrap band"><details><summary>Veure les dades de la història</summary><div class="scroll" id="tdata"></div></details></div>
+
+<style>.lede{font-size:clamp(19px,1.8vw,22px);line-height:1.5;max-width:60ch;margin:0;text-wrap:balance}.cols{display:grid;gap:16px;margin-top:28px}.cols>div{padding:26px max(2.4vw,18px);border-radius:14px;background:light-dark(rgb(214 170 66/.22),rgb(214 170 66/.12))}.cols>div+div{background:light-dark(rgb(80 100 124/.13),rgb(160 175 195/.09))}.cols>div{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:8px 40px}.cols h3{margin:0;padding-top:3px}.cols ul{list-style:none;padding:0;margin:0;max-width:64ch}.cols li{margin-bottom:14px;color:light-dark(#17212e,#fff)}.cols li:nth-child(even){color:light-dark(#303c4d,#d5dce6)}.cols li:last-child{margin-bottom:0}@media(max-width:700px){.cols>div{grid-template-columns:minmax(0,1fr)}.cols h3{padding-top:0}}</style>
+<section class="band concl"><div class="wrap">
+<h2>Setembre i juny: dos mesos per revisar</h2>
+<p class="lede">Revisar no vol dir apujar: vol dir comprovar si, aquests dos mesos, l'hotel ja s'omple.</p>
+<div class="cols">
+ <div><h3>Què mostren les dades</h3><ul>
+  <li>Al setembre i al juny, l'Algarve ven gairebé tantes nits com a l'agost, però a la meitat del preu o poc més.</li>
+  <li>A Lisboa, el pic de preu coincideix amb el de demanda, al maig, i el preu varia molt menys al llarg de l'any.</li></ul></div>
+ <div><h3>Què no poden demostrar</h3><ul>
+  <li><b>La capacitat de l'hotel.</b> Les dades no diuen quantes habitacions queden lliures. Si al juny i al setembre l'hotel ja està gairebé ple, podria cobrar més sense perdre clients; si no, potser és el preu baix el que l'omple.</li>
+  <li><b>Com reaccionarien els clients</b> a un preu més alt al setembre: potser en vindrien menys.</li>
+  <li><b>El perfil del client.</b> El de setembre pot ser diferent (menys famílies, més parelles) i pagar menys per altres motius.</li>
+  <li>Són <b>dos hotels concrets</b>: un cas d'estudi, no una regla per a tots els resorts.</li></ul></div>
+</div>
+</div></section>
+
+<style>.filters{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 6px}.filters label{display:grid;gap:4px;font:700 14px var(--sans);color:var(--mute)}select{font:16px var(--sans);min-height:44px;padding:0 12px;border-radius:4px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}#sum{white-space:pre-line;font:600 17px/1.7 var(--sans);margin:10px 0 0;max-width:70ch}</style>
+<section class="band explore"><div class="wrap">
+<h2>Ara, explora-ho tu mateix</h2>
+<p>Tria un hotel, un any o un tipus de client. El gràfic fa servir la mateixa escala que el de la troballa i, passant el cursor per sobre, mostra els valors reals. Els mesos amb menys de 20 reserves no es mostren.</p>
+<div class="filters">
+ <label>Hotel<select id="f-h"><option value="alg">Algarve</option><option value="lis">Lisboa</option></select></label>
+ <label>Any<select id="f-y"><option value="all">Tots</option><option value="2015">2015 (jul–des)</option><option value="2016">2016</option><option value="2017">2017 (gen–ago)</option></select></label>
+ <label>Tipus de client<select id="f-c"><option value="all">Tots</option><option value="Transient">Individual</option><option value="Transient-Party">Individual vinculat a una altra reserva</option><option value="Contract">Amb contracte</option><option value="Group">Grup</option></select></label>
+</div>
+<p id="sum"></p>
+<svg class="chart" id="g5" role="img" aria-label="Índex de nits i preu per mes, segons els filtres"></svg>
+</div></section>
+
+<footer class="band foot" style="font:15px/1.55 var(--sans);color:var(--mute);background:light-dark(#e2e8ee,#0f151d)"><div class="wrap">
+<p><b style="color:var(--ink)">Font.</b> Antonio, N., de Almeida, A. i Nunes, L. (2019). <a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand datasets</a>. <i>Data in Brief</i>, 22, 41–49.</p>
+<p><b style="color:var(--ink)">Neteja.</b> S'han descartat 1.995 reserves amb valors impossibles (preu negatiu o de 5.400 €, 0 hostes, 0 nits) o estades gratuïtes. No s'han fet servir variables de fiabilitat dubtosa: per exemple, l'etiqueta de dipòsit «no reemborsable», on el 99 % de les reserves consten com a cancel·lades, o el país d'origen, que sovint només es confirma a l'arribada.</p>
+<p><b style="color:var(--ink)">Mètode.</b> Reserves no cancel·lades, perquè les cancel·lades no ocupen cap habitació ni es cobren. Nits venudes: suma de nits per mes i any, amb la mitjana dels anys disponibles (juliol i agost en tenen tres; la resta, dos). Preu: mediana del preu mitjà per nit (ADR) per reserva. Preu per persona: ADR dividit entre adults i nens.</p>
+</div></footer>
+
+<style>
+@media(min-width:821px){
+ .context .wrap,.explore .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 56px;align-content:start}
+ .context h2,.explore h2,.explore svg{grid-column:1/-1}
+ .context .wrap>p{grid-column:1}.context .hotels{grid-column:2;margin-top:4px}
+ .explore .wrap>p:not(#sum){grid-column:1;grid-row:2/span 2}.explore .filters{grid-column:2;grid-row:2;margin-top:0;align-self:start}.explore #sum{grid-column:2;grid-row:3;align-self:start}
+ .foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;align-items:start}
+}
+</style>
+
+<div id="tip" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const D={"kpi":{"alg":{"n":39306,"canc":28.1},"lis":{"n":78089,"canc":42.2}},"m":{"alg":{"rn":[2482,3454,4715,4771,5324,5420,5401,5602,5447,4814,3442,3058],"pr":[47.0,50.0,55.4,75.0,72.0,101.0,147.0,180.4,88.2,58.0,46.8,56.7],"pp":[30.0,30.0,32.7,42.5,41.8,53.0,67.0,80.5,45.8,34.3,29.5,32.3],"kd":[4.5,7.4,5.3,6.0,6.4,8.7,16.6,19.7,5.6,5.2,4.1,8.0],"nb":[1811,2256,2515,2493,2474,2001,3082,3213,2077,2502,1918,1927]},"lis":{"rn":[3088,4344,6034,6030,6388,6088,4783,5546,5848,5952,3839,3470],"pr":[80.0,81.0,88.0,105.3,119.0,115.0,112.7,114.0,109.9,100.0,79.2,85.0],"pp":[46.6,45.0,46.8,54.0,63.0,60.0,53.7,54.9,58.5,54.5,49.5,44.2],"kd":[6.9,8.7,5.3,8.5,4.6,6.0,13.2,14.2,4.2,5.1,3.4,9.2],"nb":[2193,2987,3985,3955,4475,4293,4683,5266,4180,4217,2607,2276]}},"ex":{"alg|all|all":{"rn":[2482,3454,4715,4771,5324,5420,5401,5602,5447,4814,3442,3058],"pr":[47.0,50.0,55.4,75.0,72.0,101.0,147.0,180.4,88.2,58.0,46.8,56.7],"pp":[30.0,30.0,32.7,42.5,41.8,53.0,67.0,80.5,45.8,34.3,29.5,32.3],"kd":[4.5,7.4,5.3,6.0,6.4,8.7,16.6,19.7,5.6,5.2,4.1,8.0],"nb":[1811,2256,2515,2493,2474,2001,3082,3213,2077,2502,1918,1927]},"alg|all|Transient":{"rn":[2032,2688,2882,2584,3218,3754,4207,4353,3038,2625,2509,2282],"pr":[45.0,49.5,55.0,75.0,78.2,109.2,153.0,187.9,105.0,60.0,47.0,54.0],"pp":[28.9,30.0,32.5,42.0,42.5,57.0,68.1,83.0,52.8,34.8,29.0,30.5],"kd":[4.4,8.4,7.0,8.6,7.6,9.3,18.5,21.4,8.4,6.7,4.0,9.9],"nb":[1469,1732,1718,1505,1587,1501,2516,2621,1269,1499,1479,1401]},"alg|all|Transient-Party":{"rn":[385,612,1742,1686,1130,420,411,517,1048,1746,870,734],"pr":[55.0,55.0,58.0,74.0,67.8,107.0,159.0,185.5,77.0,58.0,44.8,68.0],"pp":[39.5,31.8,33.0,42.7,42.5,53.0,73.5,84.6,41.0,34.7,32.0,39.0],"kd":[5.1,4.3,1.2,2.0,4.1,12.4,13.0,17.0,1.0,2.1,4.6,3.2],"nb":[312,466,758,841,634,225,284,323,513,853,414,496]},"alg|all|Contract":{"rn":[null,116,null,480,948,1204,768,677,1346,416,null,null],"pr":[null,38.1,null,61.1,52.9,70.4,106.7,116.3,65.5,50.0,null,null],"pp":[null,23.6,null,34.5,27.9,35.4,53.3,56.4,34.0,25.0,null,null],"kd":[null,3.8,null,2.3,4.9,2.3,2.6,4.6,1.8,7.5,null,null],"nb":[6,26,16,132,223,257,270,238,284,134,14,7]},"alg|all|Group":{"rn":[26,38,26,null,28,null,null,56,null,null,null,21],"pr":[41.5,41.5,63.0,null,70.0,null,null,152.1,null,null,null,40.0],"pp":[27.5,29.0,35.0,null,43.5,null,null,68.0,null,null,null,31.6],"kd":[4.2,6.2,8.7,null,3.3,null,null,16.1,null,null,null,0.0],"nb":[24,32,23,15,30,18,12,31,11,16,11,23]},"alg|2015|all":{"rn":[null,null,null,null,null,null,5372,5592,5487,4379,3191,2835],"pr":[null,null,null,null,null,null,123.0,153.4,81.4,56.0,43.0,52.4],"pp":[null,null,null,null,null,null,58.6,68.8,43.9,33.0,31.0,31.5],"kd":[null,null,null,null,null,null,13.8,16.1,5.1,5.1,4.2,7.6],"nb":[0,0,0,0,0,0,1039,1023,1019,1119,889,921]},"alg|2015|Transient":{"rn":[null,null,null,null,null,null,3981,4597,3015,2514,1730,2089],"pr":[null,null,null,null,null,null,129.4,158.9,95.9,56.0,43.0,49.0],"pp":[null,null,null,null,null,null,60.3,70.3,48.5,33.0,29.0,28.5],"kd":[null,null,null,null,null,null,16.0,18.0,7.7,6.3,4.0,9.2],"nb":[0,0,0,0,0,0,824,867,601,710,596,694]},"alg|2015|Transient-Party":{"rn":[null,null,null,null,null,null,343,409,753,1243,1379,701],"pr":[null,null,null,null,null,null,119.7,151.8,80.0,50.5,42.0,68.0],"pp":[null,null,null,null,null,null,59.9,73.0,40.0,35.0,34.5,34.0],"kd":[null,null,null,null,null,null,7.5,6.4,0.9,1.0,4.7,2.8],"nb":[0,0,0,0,0,0,80,78,222,302,277,215]},"alg|2015|Contract":{"rn":[null,null,null,null,null,null,1043,583,1696,605,null,null],"pr":[null,null,null,null,null,null,96.3,104.0,66.2,49.3,null,null],"pp":[null,null,null,null,null,null,49.0,51.6,34.0,25.0,null,null],"kd":[null,null,null,null,null,null,3.1,5.3,1.6,8.7,null,null],"nb":[0,0,0,0,0,0,130,75,188,104,11,6]},"alg|2015|Group":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[0,0,0,0,0,0,5,3,8,3,5,6]},"alg|2016|all":{"rn":[1922,3141,4353,4672,5337,5532,5323,5664,5407,5249,3693,3280],"pr":[44.0,48.9,53.0,66.4,68.6,91.4,155.7,194.0,92.0,61.0,48.0,60.0],"pp":[27.0,29.0,30.2,40.4,38.4,46.9,69.4,84.5,50.0,35.6,29.0,33.0],"kd":[4.7,6.8,6.8,4.4,6.1,9.3,16.4,20.6,6.1,5.2,4.0,8.4],"nb":[738,1086,1371,1307,1285,966,967,1093,1058,1383,1029,1006]},"alg|2016|Transient":{"rn":[1750,2623,3217,2904,3253,3839,4293,4418,3062,2736,3288,2475],"pr":[44.8,48.0,49.5,65.0,70.0,98.4,159.4,198.7,115.0,65.0,48.0,58.3],"pp":[27.0,29.0,29.0,39.0,39.5,52.1,72.0,86.0,57.6,36.5,29.2,32.0],"kd":[4.5,7.4,8.4,6.2,7.8,11.0,17.6,21.3,9.0,7.1,4.0,10.6],"nb":[686,903,1027,833,782,719,806,904,668,789,883,707]},"alg|2016|Transient-Party":{"rn":[89,399,1061,1545,1289,357,401,612,1342,2249,362,768],"pr":[40.0,58.0,66.0,68.0,67.0,92.0,159.0,199.0,74.0,60.0,49.0,65.0],"pp":[30.0,32.0,33.0,42.5,42.5,46.0,71.1,93.7,41.0,34.0,27.0,42.0],"kd":[7.5,4.4,1.8,1.1,4.1,7.8,17.2,22.6,1.0,2.7,4.4,3.6],"nb":[40,159,331,443,394,103,93,124,291,551,137,281]},"alg|2016|Contract":{"rn":[null,null,null,209,778,1331,626,624,995,227,null,null],"pr":[null,null,null,64.8,48.8,64.9,104.5,90.1,65.0,54.5,null,null],"pp":[null,null,null,33.3,25.7,34.0,50.5,45.0,34.5,30.0,null,null],"kd":[null,null,null,4.0,2.2,2.1,0.0,4.9,2.1,3.3,null,null],"nb":[3,10,8,25,92,141,67,61,96,30,3,1]},"alg|2016|Group":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[9,14,5,6,17,3,1,4,3,13,6,17]},"alg|2017|all":{"rn":[3043,3767,5077,4870,5311,5308,5507,5551,null,null,null,null],"pr":[48.0,53.9,58.5,82.0,79.8,110.0,167.8,202.0,null,null,null,null],"pp":[33.0,31.0,35.0,45.0,44.0,57.5,76.1,87.3,null,null,null,null],"kd":[4.4,8.0,3.5,7.7,6.7,8.1,19.6,22.2,null,null,null,null],"nb":[1073,1170,1144,1186,1189,1035,1076,1097,0,0,0,0]},"alg|2017|Transient":{"rn":[2314,2753,2548,2263,3184,3669,4347,4043,null,null,null,null],"pr":[47.0,54.0,60.0,89.0,85.0,120.0,171.8,210.0,null,null,null,null],"pp":[30.0,32.0,35.0,45.5,45.0,62.5,76.6,92.1,null,null,null,null],"kd":[4.3,9.4,4.9,11.5,7.5,7.8,21.7,25.1,null,null,null,null],"nb":[783,829,691,672,805,782,886,850,0,0,0,0]},"alg|2017|Transient-Party":{"rn":[681,824,2422,1827,970,483,490,530,null,null,null,null],"pr":[55.0,52.0,50.5,79.6,72.0,108.7,175.0,200.0,null,null,null,null],"pp":[43.0,31.0,31.1,46.2,44.6,54.4,84.5,94.3,null,null,null,null],"kd":[4.8,4.2,0.7,3.0,4.2,16.4,13.5,18.2,null,null,null,null],"nb":[272,307,427,398,240,122,111,121,0,0,0,0]},"alg|2017|Contract":{"rn":[null,null,null,752,1118,1076,634,823,null,null,null,null],"pr":[null,null,null,58.5,52.9,83.3,130.1,133.0,null,null,null,null],"pp":[null,null,null,35.2,29.4,42.4,61.8,61.8,null,null,null,null],"kd":[null,null,null,1.9,6.9,2.6,4.1,3.9,null,null,null,null],"nb":[3,16,8,107,131,116,73,102,0,0,0,0]},"alg|2017|Group":{"rn":[null,null,null,null,null,null,null,155,null,null,null,null],"pr":[null,null,null,null,null,null,null,135.0,null,null,null,null],"pp":[null,null,null,null,null,null,null,67.5,null,null,null,null],"kd":[null,null,null,null,null,null,null,16.7,null,null,null,null],"nb":[15,18,18,9,13,15,6,24,0,0,0,0]},"lis|all|all":{"rn":[3088,4344,6034,6030,6388,6088,4783,5546,5848,5952,3839,3470],"pr":[80.0,81.0,88.0,105.3,119.0,115.0,112.7,114.0,109.9,100.0,79.2,85.0],"pp":[46.6,45.0,46.8,54.0,63.0,60.0,53.7,54.9,58.5,54.5,49.5,44.2],"kd":[6.9,8.7,5.3,8.5,4.6,6.0,13.2,14.2,4.2,5.1,3.4,9.2],"nb":[2193,2987,3985,3955,4475,4293,4683,5266,4180,4217,2607,2276]},"lis|all|Transient":{"rn":[2416,3518,4746,4593,4715,4456,3679,4066,3087,3334,2864,2611],"pr":[83.3,87.0,88.4,112.2,126.0,121.0,118.0,125.0,119.2,108.0,88.0,88.4],"pp":[44.5,44.0,45.9,54.7,64.0,61.0,53.5,56.2,62.3,55.3,47.5,45.2],"kd":[8.1,10.3,6.4,10.4,6.0,7.7,16.3,17.5,6.5,7.4,4.4,10.9],"nb":[1638,2340,3040,2956,3253,3038,3415,3764,2156,2265,1897,1719]},"lis|all|Transient-Party":{"rn":[644,792,1220,1406,1632,1596,1077,1244,2263,2036,728,659],"pr":[71.0,76.0,85.7,96.3,110.0,110.0,103.7,99.5,96.0,90.0,70.0,70.0],"pp":[65.0,65.0,47.5,52.0,57.2,57.5,56.3,54.5,55.0,54.5,65.0,37.5],"kd":[2.6,2.7,1.4,3.0,0.9,2.1,4.6,4.2,0.5,1.3,0.6,3.3],"nb":[533,624,902,978,1192,1225,1243,1275,1684,1575,541,425]},"lis|all|Contract":{"rn":[null,null,43,null,null,null,null,331,462,1002,367,342],"pr":[null,null,68.0,null,null,null,null,99.0,119.2,108.9,91.0,86.2],"pp":[null,null,34.0,null,null,null,null,47.6,62.0,54.0,47.5,43.5],"kd":[null,null,11.5,null,null,null,null,16.2,8.4,8.0,1.6,7.1],"nb":[9,8,26,10,17,11,18,210,311,323,129,112]},"lis|all|Group":{"rn":[null,null,null,null,null,null,null,null,36,80,64,28],"pr":[null,null,null,null,null,null,null,null,91.6,83.0,60.0,65.5],"pp":[null,null,null,null,null,null,null,null,56.7,44.4,30.0,35.4],"kd":[null,null,null,null,null,null,null,null,6.9,3.7,0.0,5.0],"nb":[13,15,17,11,13,19,7,17,29,54,40,20]},"lis|2015|all":{"rn":[null,null,null,null,null,null,1017,3363,5353,5489,2615,2715],"pr":[null,null,null,null,null,null,80.0,81.0,100.6,90.0,70.0,75.0],"pp":[null,null,null,null,null,null,45.0,41.7,56.8,50.4,48.5,40.5],"kd":[null,null,null,null,null,null,1.9,8.3,3.1,3.1,2.2,6.9],"nb":[0,0,0,0,0,0,421,1177,1916,1999,903,909]},"lis|2015|Transient":{"rn":[null,null,null,null,null,null,292,1272,1797,1783,1019,1622],"pr":[null,null,null,null,null,null,91.4,81.0,102.2,90.1,72.5,77.2],"pp":[null,null,null,null,null,null,50.8,40.5,61.3,53.0,41.0,42.5],"kd":[null,null,null,null,null,null,4.8,11.8,4.8,4.4,4.5,8.3],"nb":[0,0,0,0,0,0,105,441,586,620,352,553]},"lis|2015|Transient-Party":{"rn":[null,null,null,null,null,null,725,1448,2575,2563,1107,702],"pr":[null,null,null,null,null,null,75.0,65.0,89.2,85.7,70.0,70.0],"pp":[null,null,null,null,null,null,43.0,37.5,54.0,45.0,65.0,35.7],"kd":[null,null,null,null,null,null,0.9,2.6,0.3,0.7,0.5,3.9],"nb":[0,0,0,0,0,0,316,533,998,1011,384,231]},"lis|2015|Contract":{"rn":[null,null,null,null,null,null,null,624,919,1002,367,342],"pr":[null,null,null,null,null,null,null,98.0,119.2,108.9,91.0,86.2],"pp":[null,null,null,null,null,null,null,46.1,62.0,54.0,47.5,43.5],"kd":[null,null,null,null,null,null,null,16.2,8.4,8.0,1.6,7.1],"nb":[0,0,0,0,0,0,0,197,309,323,129,112]},"lis|2015|Group":{"rn":[null,null,null,null,null,null,null,null,62,141,122,null],"pr":[null,null,null,null,null,null,null,null,91.6,81.6,60.0,null],"pp":[null,null,null,null,null,null,null,null,52.5,41.0,30.0,null],"kd":[null,null,null,null,null,null,null,null,8.7,4.4,0.0,null],"nb":[0,0,0,0,0,0,0,6,23,45,38,13]},"lis|2016|all":{"rn":[2257,3833,5773,5746,6207,5809,6501,6725,6343,6414,5063,4224],"pr":[77.6,81.0,85.0,96.3,110.0,108.4,111.0,115.7,117.0,109.7,89.2,88.4],"pp":[45.0,43.5,44.6,49.0,56.2,57.5,50.7,53.2,60.0,57.5,49.6,45.0],"kd":[3.8,8.2,7.1,7.6,5.0,5.3,15.7,17.3,5.2,6.9,4.0,10.8],"nb":[894,1407,1900,1986,2173,2169,2050,2102,2264,2218,1704,1367]},"lis|2016|Transient":{"rn":[1541,2865,4211,4111,4023,3658,5163,5627,4377,4886,4709,3600],"pr":[78.8,81.0,85.0,99.0,116.1,110.7,114.3,123.7,125.1,110.0,89.7,90.5],"pp":[43.5,42.5,43.6,49.2,59.0,56.5,49.7,53.5,62.5,55.8,49.0,46.3],"kd":[3.8,9.6,9.0,9.3,7.1,7.8,18.0,19.3,7.1,8.6,4.3,12.1],"nb":[598,1024,1335,1370,1398,1334,1558,1742,1570,1645,1545,1166]},"lis|2016|Transient-Party":{"rn":[687,932,1475,1588,2140,2107,1282,1047,1951,1510,349,616],"pr":[75.0,80.0,85.0,94.0,101.6,100.0,104.5,100.0,107.0,102.6,81.0,70.0],"pp":[54.5,66.0,48.1,49.0,55.0,57.5,56.0,50.0,57.5,57.5,65.0,40.0],"kd":[3.1,4.0,2.2,3.6,1.2,1.3,7.8,7.0,0.7,2.3,0.6,2.6],"nb":[287,373,543,603,761,824,476,341,686,564,157,194]},"lis|2016|Contract":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[9,4,14,8,14,9,16,13,2,0,0,0]},"lis|2016|Group":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[0,6,8,5,0,2,0,6,6,9,2,7]},"lis|2017|all":{"rn":[3920,4856,6294,6313,6569,6368,6830,6550,null,null,null,null],"pr":[85.0,88.0,90.0,117.0,126.0,126.0,120.0,130.0,null,null,null,null],"pp":[47.5,46.5,47.5,58.5,67.5,63.0,57.9,63.0,null,null,null,null],"kd":[9.0,9.2,3.6,9.4,4.2,6.8,13.0,14.5,null,null,null,null],"nb":[1299,1580,2085,1969,2302,2124,2212,1987,0,0,0,0]},"lis|2017|Transient":{"rn":[3290,4171,5281,5075,5407,5254,5581,5298,null,null,null,null],"pr":[88.2,90.0,91.8,120.0,130.0,129.0,121.7,135.9,null,null,null,null],"pp":[45.1,45.3,48.0,58.5,67.5,64.2,57.8,63.0,null,null,null,null],"kd":[10.6,10.8,4.4,11.3,5.1,7.6,15.4,17.1,null,null,null,null],"nb":[1040,1316,1705,1586,1855,1704,1752,1581,0,0,0,0]},"lis|2017|Transient-Party":{"rn":[602,652,964,1223,1125,1086,1225,1236,null,null,null,null],"pr":[67.0,75.0,90.0,105.3,120.0,117.0,114.4,115.0,null,null,null,null],"pp":[65.0,65.0,47.5,62.0,66.7,61.2,58.0,65.2,null,null,null,null],"kd":[2.0,0.8,0.3,1.9,0.5,3.7,3.8,4.0,null,null,null,null],"nb":[246,251,359,375,431,401,451,401,0,0,0,0]},"lis|2017|Contract":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[0,4,12,2,3,2,2,0,0,0,0,0]},"lis|2017|Group":{"rn":[null,null,null,null,null,null,null,null,null,null,null,null],"pr":[null,null,null,null,null,null,null,null,null,null,null,null],"pp":[null,null,null,null,null,null,null,null,null,null,null,null],"kd":[null,null,null,null,null,null,null,null,null,null,null,null],"nb":[13,9,9,6,13,17,7,5,0,0,0,0]}}};
+const MES=['Gen','Feb','Mar','Abr','Mai','Jun','Jul','Ago','Set','Oct','Nov','Des'];
+const MESL=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+const nf=new Intl.NumberFormat('ca-ES');
+const eur=v=>v==null?'–':nf.format(Math.round(v))+' €';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip=document.getElementById('tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>{tip.style.opacity=0};
+for(const k of ['lis','alg']){document.getElementById('k-'+k+'-n').textContent=nf.format(D.kpi[k].n);document.getElementById('k-'+k+'-c').textContent=nf.format(D.kpi[k].canc)+' %'}
+const idx=a=>{const mx=d3.max(a.filter(v=>v!=null));return a.map(v=>v==null?null:v/mx*100)};
+const A=D.m.alg,L=D.m.lis;
+const col=v=>'var(--'+v+')';
+// cada mes és un tram pla que ocupa tota la seva amplada
+const months=(v,x)=>v.flatMap((d,i)=>[[x(i)-x.step()/2,d],[x(i)+x.step()/2,d]]);
+const stepLine=(x,y)=>{const l=d3.line().defined(p=>p[1]!=null).x(p=>p[0]).y(p=>y(p[1]));return v=>l(months(v,x))};
+const stepArea=(x,y,y0)=>{const a=d3.area().defined(p=>p[1]!=null).x(p=>p[0]).y0(y0).y1(p=>y(p[1]));return v=>a(months(v,x))};
+// eix de mesos: agost i setembre van junts dins d'un bloc de tinta, a tots els gràfics
+const monthAxis=(g,x,W,H)=>{
+ const narrow=W<480,half=Math.min(x.step()/2,19);
+ g.selectAll('line').data(d3.range(13)).join('line').attr('x1',i=>x(0)+(i-.5)*x.step()).attr('x2',i=>x(0)+(i-.5)*x.step()).attr('y1',H-30).attr('y2',H-24).attr('stroke','var(--mute)');
+ g.selectAll('rect').data([0]).join('rect').attr('class','pair').attr('x',x(7)-half).attr('width',x(8)-x(7)+2*half).attr('y',H-22).attr('height',19).attr('fill','var(--ink)');
+ g.selectAll('text').data(d3.range(12)).join('text').attr('x',x).attr('y',H-8).attr('text-anchor','middle').attr('font-size',narrow?11:12)
+  .attr('font-weight',i=>i===7||i===8?700:400).attr('fill',i=>i===7||i===8?'var(--bg)':'var(--mute)')
+  .text(i=>narrow&&![0,2,4,7,8,10].includes(i)?'':MES[i]);
+};
+
+// ---------- STORY (sticky chart) ----------
+const STEPS=[
+ {t:'Preu mitjà per nit, per mes',s:'Mediana per reserva, en euros',y:[0,200],f:d=>d+' €',
+  lines:[{id:'alg',name:'Algarve',v:A.pr,c:col('alg'),raw:A.pr,u:eur},{id:'lis',name:'Lisboa',v:L.pr,c:col('lis'),raw:L.pr,u:eur}]},
+ {t:"Nits d'habitació venudes a l'Algarve",s:'Mitjana anual per mes',y:[0,6000],f:d=>nf.format(d),band:[4,8],
+  area:{v:A.rn,raw:A.rn,u:v=>nf.format(v)+' nits',name:'Nits venudes'},lines:[]},
+ {t:"Algarve: demanda i preu en la mateixa escala",s:'Mes més alt de cada sèrie = 100',y:[0,110],f:d=>d,band:[4,8],
+  area:{v:idx(A.rn),raw:A.rn,u:v=>nf.format(v)+' nits',name:'Nits venudes'},
+  lines:[{id:'alg',name:'Preu per nit',v:idx(A.pr),c:col('alg'),raw:A.pr,u:eur}],
+  note:{i:8,text:'Setembre: 97 % de les nits, 49 % del preu'}},
+ {t:"Algarve: el preu per persona",s:'Mes més alt de cada sèrie = 100',y:[0,110],f:d=>d,band:[4,8],
+  area:{v:idx(A.rn),raw:A.rn,u:v=>nf.format(v)+' nits',name:'Nits venudes'},
+  lines:[{id:'ghost',name:'Per habitació',v:idx(A.pr),c:'var(--mute)',w:1,raw:A.pr,u:eur},{id:'alg',name:'Per persona',v:idx(A.pp),c:col('alg'),raw:A.pp,u:eur}],
+  note:{i:8,text:'Setembre: 57 % del preu per persona'}},
+ {t:'Lisboa: demanda i preu en la mateixa escala',s:'Mes més alt de cada sèrie = 100',y:[0,110],f:d=>d,
+  area:{v:idx(L.rn),raw:L.rn,u:v=>nf.format(v)+' nits',name:'Nits venudes'},
+  lines:[{id:'lis',name:'Preu per nit',v:idx(L.pr),c:col('lis'),raw:L.pr,u:eur}],
+  note:{i:4,text:'Maig: pic de nits i de preu'}}
+];
+const svgEl=document.getElementById('story');const svg=d3.select(svgEl);
+const gBand=svg.append('rect').attr('fill','var(--line)').attr('opacity',0);
+const wipe=svg.append('defs').append('clipPath').attr('id','wipe').append('rect').attr('y',0);
+const gGrid=svg.append('g'),gX=svg.append('g'),gAreas=svg.append('g');
+const gLines=svg.append('g'),gLab=svg.append('g'),gNote=svg.append('g'),cross=svg.append('line').attr('stroke','var(--mute)').attr('opacity',0),hit=svg.append('rect').attr('fill','transparent');
+let cur=0,W=0,H=0,x,y;const m={t:28,r:110,b:30,l:46};
+// seqüència (ms): surt el que sobra, es mou l'eix, es dibuixa el que és nou i, al final, l'anotació
+const T_OUT=200,T_AXIS=200,D_AXIS=350,T_DRAW=550,D_DRAW=450,T_NOTE=1050,D_NOTE=200;
+function heading(S,step,moving){
+ document.getElementById('pas-t').textContent='Pas '+(step+1)+' de '+STEPS.length;
+ const els=d3.selectAll('#gt,#gs').interrupt();
+ const write=()=>{document.getElementById('gt').textContent=S.t;document.getElementById('gs').textContent=S.s};
+ if(!moving){write();els.style('opacity',1);return}
+ els.transition().duration(150).style('opacity',0).end().then(()=>{write();els.transition().duration(250).style('opacity',1)},()=>{});
+}
+function render(step,anim){
+ const S=STEPS[step],moving=anim&&!reduce,prevY=y;cur=step;
+ heading(S,step,moving);
+ W=svgEl.clientWidth;H=svgEl.clientHeight;if(W<240)return;m.r=W<520?92:118;
+ svg.selectAll('*').interrupt();svg.selectAll('.out').remove();
+ const at=(sel,delay,dur)=>moving?sel.transition().delay(delay).duration(dur).ease(d3.easeCubicInOut):sel;
+ const leave=sel=>{sel.classed('out',true);if(moving)sel.transition().duration(T_OUT).attr('opacity',0).remove();else sel.remove()};
+ x=d3.scalePoint().domain(d3.range(12)).range([m.l,W-m.r]).padding(.5);y=d3.scaleLinear().domain(S.y).range([H-m.b,m.t]);
+ const inside=(sc,d)=>Math.max(m.t,Math.min(H-m.b,sc(d)));
+ const grid=gGrid.selectAll('g:not(.out)').data(y.ticks(5),d=>S.y[1]+':'+d);
+ const old=grid.exit().classed('out',true);
+ if(moving)at(old,T_AXIS,D_AXIS).attr('opacity',0).attr('transform',d=>`translate(0,${inside(y,d)})`).remove();else old.remove();
+ const gin=grid.enter().append('g').attr('opacity',0).attr('transform',d=>`translate(0,${moving&&prevY?inside(prevY,d):y(d)})`);gin.append('line');gin.append('text');
+ const ga=gin.merge(grid);
+ ga.select('line').attr('x1',0).attr('x2',W-m.r).attr('stroke',d=>d?'var(--line)':'var(--ink)').attr('stroke-width',d=>d?1:1.5);
+ ga.select('text').attr('x',0).attr('y',-5).attr('text-anchor','start').attr('font-size',13).attr('fill','var(--mute)').text(S.f);
+ at(ga,T_AXIS,D_AXIS).attr('opacity',1).attr('transform',d=>`translate(0,${y(d)})`);
+ monthAxis(gX,x,W,H);
+ if(S.band){gBand.attr('x',x(S.band[0])-x.step()/2).attr('width',x(S.band[1])-x(S.band[0])+x.step()).attr('y',m.t).attr('height',H-m.t-m.b);at(gBand,T_AXIS,D_AXIS).attr('opacity',.45)}
+ else at(gBand,0,T_OUT).attr('opacity',0);
+ const ln=stepLine(x,y),ar=stepArea(x,y,H-m.b),end=x(11)+x.step()/2;
+ // demanda: la línia és discontínua, per això es descobreix amb un retall i no amb dashoffset
+ const area=gAreas.selectAll('g.serie:not(.out)').data(S.area?[S.area]:[],d=>String(d.raw));
+ leave(area.exit());
+ area.attr('clip-path',null).attr('opacity',1);
+ at(area.select('.fill'),T_AXIS,D_AXIS).attr('d',d=>ar(d.v));
+ at(area.select('.edge'),T_AXIS,D_AXIS).attr('d',d=>ln(d.v));
+ const ain=area.enter().append('g').attr('class','serie');
+ ain.append('path').attr('class','fill').attr('fill','var(--nits)').attr('fill-opacity',.14).attr('d',d=>ar(d.v));
+ ain.append('path').attr('class','edge').attr('fill','none').attr('stroke','var(--nits)').attr('stroke-width',2).attr('stroke-dasharray','5 4').attr('d',d=>ln(d.v));
+ if(moving&&!ain.empty()){ain.attr('clip-path','url(#wipe)');wipe.attr('x',m.l-4).attr('width',0).attr('height',H);
+  wipe.transition().delay(T_DRAW).duration(D_DRAW).ease(d3.easeCubicInOut).attr('width',W-m.l-m.r+8).on('end',()=>ain.attr('clip-path',null))}
+ // línies: cada sèrie s'identifica per les seves dades
+ const line=gLines.selectAll('path:not(.out)').data(S.lines,d=>String(d.raw));
+ leave(line.exit());
+ line.attr('stroke-dasharray',null).attr('stroke-dashoffset',null).attr('opacity',1);
+ at(line,T_AXIS,D_AXIS).attr('d',d=>ln(d.v)).attr('stroke',d=>d.c).attr('stroke-width',d=>d.w||3);
+ const lin=line.enter().append('path').attr('fill','none').attr('d',d=>ln(d.v)).attr('stroke',d=>d.c).attr('stroke-width',d=>d.w||3);
+ if(moving){const order=lin.data().sort((a,b)=>d3.mean(b.v)-d3.mean(a.v));
+  lin.each(function(d){const n=this.getTotalLength();
+   d3.select(this).attr('stroke-dasharray',n+' '+n).attr('stroke-dashoffset',n).transition().delay(T_DRAW+order.indexOf(d)*100).duration(D_DRAW).ease(d3.easeCubicInOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null)})})}
+ const labs=[];if(S.area)labs.push({k:'a'+S.area.raw,n:S.area.name,yy:y(S.area.v[11])});for(const l of S.lines)labs.push({k:'l'+l.raw,n:l.name,yy:y(l.v[11])});
+ labs.sort((a,b)=>a.yy-b.yy);for(let i=1;i<labs.length;i++)if(labs[i].yy-labs[i-1].yy<17)labs[i].yy=labs[i-1].yy+17;
+ const lab=gLab.selectAll('text:not(.out)').data(labs,d=>d.k);
+ leave(lab.exit());
+ lab.text(d=>d.n).attr('opacity',1);
+ at(lab,T_AXIS,D_AXIS).attr('x',end+6).attr('y',d=>d.yy+4);
+ const labin=lab.enter().append('text').attr('x',end+6).attr('y',d=>d.yy+4).attr('font-size',13).attr('font-weight',700).attr('fill','var(--ink)').text(d=>d.n);
+ if(moving)labin.attr('opacity',0).transition().delay(T_DRAW+D_DRAW-150).duration(200).attr('opacity',1);
+ leave(gNote.selectAll('g:not(.out)'));
+ if(S.note){const nx=x(S.note.i),right=nx<W*.6,g=gNote.append('g');
+  g.append('line').attr('x1',nx).attr('x2',nx).attr('y1',m.t-6).attr('y2',H-m.b).attr('stroke','var(--ink)').attr('stroke-dasharray','2 3');
+  const tx=nx+(right?6:-6),max=(right?W-tx:tx)-2;
+  const t=g.append('text').attr('x',tx).attr('y',m.t-12).attr('text-anchor',right?'start':'end').attr('font-size',13).attr('font-weight',700).attr('fill','var(--ink)');
+  let ts=t.append('tspan'),text='';
+  for(const w of S.note.text.split(/ (?!%)/)){const next=text?text+' '+w:w;ts.text(next);
+   if(text&&ts.node().getComputedTextLength()>max){ts.text(text);ts=t.append('tspan').attr('x',tx).attr('dy',15).text(w);text=w}else text=next}
+  if(moving)g.attr('opacity',0).transition().delay(T_NOTE).duration(D_NOTE).attr('opacity',1)}
+ hit.attr('x',m.l-10).attr('y',m.t).attr('width',Math.max(0,W-m.l-m.r+20)).attr('height',Math.max(0,H-m.t-m.b));
+}
+hit.on('pointermove',e=>{const S=STEPS[cur];const [px]=d3.pointer(e);const i=Math.max(0,Math.min(11,Math.floor((px-m.l)/x.step())));cross.attr('x1',x(i)).attr('x2',x(i)).attr('y1',m.t).attr('y2',H-m.b).attr('opacity',.6);
+ let h='<b>'+MESL[i]+'</b>';if(S.area)h+='<br>'+S.area.name+': '+S.area.u(S.area.raw[i]);for(const l of S.lines)h+='<br>'+l.name+': '+l.u(l.raw[i]);showTip(e,h)}).on('pointerleave',()=>{cross.attr('opacity',0);hideTip()});
+render(0,false);
+const roS=new ResizeObserver(()=>render(cur,false));roS.observe(svgEl);
+const steps=[...document.querySelectorAll('.step')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=+e.target.dataset.s;steps.forEach(el=>el.classList.toggle('on',el===e.target));if(s!==cur)render(s,true)}},{rootMargin:innerWidth<=820?'-60% 0px -38% 0px':'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));steps[0].classList.add('on');
+document.getElementById('tdata').innerHTML='<table><thead><tr><th>Mes</th><th>Preu Algarve</th><th>Preu Lisboa</th><th>Nits Algarve</th><th>Nits Lisboa</th><th>Per persona Algarve</th><th>Amb nens Algarve</th></tr></thead><tbody>'+MES.map((mm,i)=>'<tr><td>'+mm+'</td><td>'+eur(A.pr[i])+'</td><td>'+eur(L.pr[i])+'</td><td>'+nf.format(A.rn[i])+'</td><td>'+nf.format(L.rn[i])+'</td><td>'+eur(A.pp[i])+'</td><td>'+nf.format(A.kd[i])+' %</td></tr>').join('')+'</tbody></table>';
+
+// ---------- EXPLORE ----------
+{
+ const el=document.getElementById('g5');const fh=document.getElementById('f-h'),fy=document.getElementById('f-y'),fc=document.getElementById('f-c'),sum=document.getElementById('sum');
+ const curS=()=>D.ex[fh.value+'|'+fy.value+'|'+fc.value];
+ const draw=()=>{
+  const S=curS(),rn=idx(S.rn),pr=idx(S.pr);const W=el.clientWidth,H=el.clientHeight;if(W<240)return;const mm={t:16,r:W<520?92:118,b:30,l:46};
+  const s=d3.select(el);s.selectAll('*').remove();
+  const xx=d3.scalePoint().domain(d3.range(12)).range([mm.l,W-mm.r]).padding(.5),yy=d3.scaleLinear().domain([0,110]).range([H-mm.b,mm.t]);
+  s.append('g').selectAll('line').data(yy.ticks(5)).join('line').attr('x1',0).attr('x2',W-mm.r).attr('y1',yy).attr('y2',yy).attr('stroke',d=>d?'var(--line)':'var(--ink)').attr('stroke-width',d=>d?1:1.5);
+  s.append('g').selectAll('text').data(yy.ticks(5)).join('text').attr('x',0).attr('y',d=>yy(d)-5).attr('text-anchor','start').attr('font-size',13).attr('fill','var(--mute)').text(d=>d);
+  monthAxis(s.append('g'),xx,W,H);
+  const ln=stepLine(xx,yy),ar=stepArea(xx,yy,H-mm.b),end=xx(11)+xx.step()/2;
+  s.append('path').attr('d',ar(rn)).attr('fill','var(--nits)').attr('fill-opacity',.14);
+  s.append('path').attr('d',ln(rn)).attr('fill','none').attr('stroke','var(--nits)').attr('stroke-width',2).attr('stroke-dasharray','5 4');
+  s.append('path').attr('d',ln(pr)).attr('fill','none').attr('stroke',col(fh.value)).attr('stroke-width',3);
+  let li=11;while(li>0&&rn[li]==null)li--;
+  const labs=[{n:'Nits venudes',yy:yy(rn[li]??0)},{n:'Preu per nit',yy:yy(pr[li]??0)}].sort((a,b)=>a.yy-b.yy);if(labs[1].yy-labs[0].yy<17)labs[1].yy=labs[0].yy+17;
+  if(rn[li]!=null)for(const l of labs)s.append('text').attr('x',xx(li)+xx.step()/2+6).attr('y',l.yy+4).attr('font-size',13).attr('font-weight',700).attr('fill','var(--ink)').text(l.n);
+  const cr=s.append('line').attr('y1',mm.t).attr('y2',H-mm.b).attr('stroke','var(--mute)').attr('opacity',0);
+  s.append('rect').attr('x',mm.l-10).attr('y',mm.t).attr('width',W-mm.l-mm.r+20).attr('height',H-mm.t-mm.b).attr('fill','transparent')
+   .on('pointermove',e=>{const [px]=d3.pointer(e);const i=Math.max(0,Math.min(11,Math.floor((px-mm.l)/xx.step())));cr.attr('x1',xx(i)).attr('x2',xx(i)).attr('opacity',.6);
+    showTip(e,'<b>'+MESL[i]+'</b><br>'+(S.rn[i]==null?'Massa poques reserves':'Nits: '+nf.format(S.rn[i])+'<br>Preu: '+eur(S.pr[i])+'<br>Reserves: '+nf.format(S.nb[i])))})
+   .on('pointerleave',()=>{cr.attr('opacity',0);hideTip()});
+ };
+ const say=()=>{const S=curS();const ok=S.rn.filter(v=>v!=null).length;
+  if(ok<3){sum.textContent='Amb aquests filtres hi ha massa poques reserves per comparar mesos.';return}
+  const mxN=S.rn.indexOf(d3.max(S.rn.filter(v=>v!=null))),mxP=S.pr.indexOf(d3.max(S.pr.filter(v=>v!=null)));
+  let t='Mes amb més nits venudes: '+MESL[mxN]+'\nMes més car: '+MESL[mxP];
+  if(S.rn[7]!=null&&S.rn[8]!=null)t+="\nEl setembre ven el "+Math.round(S.rn[8]/S.rn[7]*100)+"\u00a0% de les nits de l'agost, a un preu del "+Math.round(S.pr[8]/S.pr[7]*100)+'\u00a0%';
+  sum.textContent=t};
+ const ro5=new ResizeObserver(draw);ro5.observe(el);say();
+ for(const s of [fh,fy,fc])s.addEventListener('change',()=>{draw();say()});
+}
+}
+</script>
+</body>
+</html>
